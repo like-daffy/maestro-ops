@@ -6,17 +6,33 @@
 
 또한, 이슈를 빠르게 파악할 수 있도록 결과 리포트를 기존 Maestro의 Look & Feel에 가깝게 작업하였습니다. Google Sheets를 활용 중이라면 결과를 손쉽게 복사해올 수 있습니다.
 
-#### 2.0 Preview 버전은 여기서 [다운](https://github.com/like-daffy/maestro-ops/releases/tag/v2.0-beta1) 받으실 수 있습니다.
-
-You can download v2.0 preview version [here](https://github.com/like-daffy/maestro-ops/releases/tag/v2.0-beta1).
-
 **[Click here for the English guide](#-maestro-multi-verification-new-in-v20)**
+
+---
+
+## 목차
+
+- [Maestro Ops란?](#maestro-ops란)
+- [AS-IS vs TO-BE](#as-is-vs-to-be)
+- [Quick Start](#quick-start)
+- [🚀 Maestro 멀티 검증 (v2.0 신기능)](#-maestro-멀티-검증-v20-신기능)
+  - [📋 사전 준비 사항](#-사전-준비-사항)
+  - [🛠️ 실행 및 연결 방법](#-실행-및-연결-방법)
+  - [📱 디바이스 연결 가이드](#-디바이스-연결-가이드)
+  - [🏁 테스트 시작하기](#-테스트-시작하기)
+  - [❓ FAQ](#-faq)
+- [🐛 이슈 제보 및 문의](#-이슈-제보-및-문의)
+- [🚀 Maestro Multi-Verification (English Guide)](#-maestro-multi-verification-new-in-v20)
+- [🛠️ Tech Stack](#-tech-stack)
+- [✨ Core Features](#-core-features)
+- [🧠 Engineering Notes](#-engineering-notes)
+- [📄 License](#-license)
 
 ---
 
 ### AS-IS vs TO-BE
 
-**AS-IS (기존 CLI 방식)**
+#### AS-IS (기존 CLI 방식)
 
 ```bash
 maestro test \
@@ -32,7 +48,7 @@ maestro test \
   --flows flow.yaml
 ```
 
-### TO-BE (Maestro Ops 활용)
+#### TO-BE (Maestro Ops 활용)
 
 ![maestro-mov-sample](https://github.com/user-attachments/assets/fc0f2a37-7b41-4ff0-bdd2-8a1e914863d3)
 
@@ -43,7 +59,7 @@ CLI로도 충분히 실행할 수 있지만, 동일한 시나리오에서 디바
 1. **Java 설치:** [How to install Maestro CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli) 문서를 참조하여 설치합니다. 호환성을 고려하여 **OpenJDK 17** 버전을 권장합니다.
 2. **Maestro CLI 설치:** [Maestro Installation 가이드](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli#installation)를 참조하여 Maestro CLI 설치를 완료합니다.
 3. **앱 다운로드:** [Releases](https://github.com/like-daffy/maestro-ops/releases) 페이지에서 본인의 OS에 맞는 파일을 다운로드합니다.
-4. **환경 변수 설정 (Optional):** 바로 사용하셔도 무방하나, 반복 테스트 시 동일한 변수 값을 자동으로 입력하고 싶다면 `.env` 파일을 활용해 주세요. `.env.template` 파일의 이름을 `.env`로 변경한 뒤, 필요한 파라미터를 수정하여 사용하시면 됩니다.
+4. **환경 변수 설정 (Optional):** 바로 사용하셔도 무방하나, 반복 테스트 시 동일한 변수 값을 자동으로 입력하고 싶다면 `.env` 파일을 활용해 주세요. 실행 파일(`.exe`/`.app`)과 **동일한 폴더**에 있는 `.env.template` 파일의 이름을 `.env`로 변경한 뒤, 필요한 파라미터를 수정하여 사용하시면 됩니다.
 
 ---
 
@@ -92,8 +108,15 @@ CLI로도 충분히 실행할 수 있지만, 동일한 시나리오에서 디바
 
    ##### Windows OS
 
-   1. PowerShell 에서 `./setup_win.ps1` 을 실행
-   2. 원하는 폴더에 실행 파일을 옮겨둔뒤 사용
+   1. **PowerShell 7**을 실행합니다.
+   2. 스크립트 실행 정책 오류를 방지하기 위해 아래 명령어를 먼저 실행합니다.
+
+      ```powershell
+      Set-ExecutionPolicy -Scope Process Bypass
+      ```
+
+   3. `./setup_win.ps1` 을 실행합니다.
+   4. 원하는 폴더에 실행 파일을 옮겨둔 뒤 사용합니다.
 
 3. 실행 시 Main PC 모드를 선택합니다. 그런 뒤`Settings > Main PC Settings` 창에서 **[GET IP]** 를 클릭하여 현재 PC의 IP를 확인한 후 **Save** 버튼을 클릭합니다.
 
@@ -114,9 +137,9 @@ CLI로도 충분히 실행할 수 있지만, 동일한 시나리오에서 디바
 
 ### 📱 디바이스 연결 가이드
 
-- [ ] **Web Test:** 별도 디바이스 없이 바로 진행 가능합니다.
-- [ ] **Android:** 실물 기기를 USB로 연결하거나, Android Studio에서 에뮬레이터를 실행해 주세요. ([Emulator 가 어디있나요?](#android-emulator-위치))
-- [ ] **iOS:** 현재 Simulator 테스트만 지원합니다. (실물 기기 테스트가 필요하다면 [Maestro Cloud](https://maestro.dev/cloud)를 이용해 주세요.) ([Simulator 실행은 어떻게 하나요?](#simulator-실행))
+- **Web Test:** 별도 디바이스 없이 바로 진행 가능합니다.
+- **Android:** 실물 기기를 USB로 연결하거나, Android Studio에서 에뮬레이터를 실행해 주세요. ([Emulator 가 어디있나요?](#android-emulator-위치))
+- **iOS:** 현재 Simulator 테스트만 지원합니다. (실물 기기 테스트가 필요하다면 [Maestro Cloud](https://maestro.dev/cloud)를 이용해 주세요.) ([Simulator 실행은 어떻게 하나요?](#simulator-실행))
 
 ---
 
@@ -166,7 +189,7 @@ sudo pfctl -d
 sudo pfctl -e
 ```
 
-만일 방화벽 활성화 이후 다시 안된다면, System Settings > Firewall > Options 에 진입하셔서 해당 Agent 앱을 좌측 하단 + 버튼으로 추가하신 뒤 재시도 해주시면 됩니다.
+만일 방화벽 활성화 이후 다시 안된다면, System Settings > Network > Firewall > Options 에 진입하셔서 해당 Agent 앱을 좌측 하단 + 버튼으로 추가하신 뒤 재시도 해주시면 됩니다.
 
 #### Final Cut Pro 를 쓰는데 Compressor.app 이 작동하지 않아요
 
@@ -203,7 +226,7 @@ sudo pfctl -f /etc/pf.conf
 
 ❗ [Maestro Ops 제안/건의](https://github.com/like-daffy/maestro-ops/issues/new?template=improvement_request.yml)
 
-### 🚀 Maestro Multi-Verification (New in v2.0)
+## 🚀 Maestro Multi-Verification (New in v2.0)
 
 Looking to run tests across multiple environments simultaneously? With the **Multi-Test** feature, you can connect multiple PCs to perform parallel testing.
 
@@ -248,8 +271,15 @@ Before starting multi-verification, please install the following tools on each P
 
    ##### Windows OS
 
-   1. Run `./setup_win.ps1` in PowerShell 7.
-   2. Move the executable file to your desired folder and launch.
+   1. Launch **PowerShell 7**.
+   2. Run the following command first to avoid a script execution policy error.
+
+      ```powershell
+      Set-ExecutionPolicy -Scope Process Bypass
+      ```
+
+   3. Run `./setup_win.ps1`.
+   4. Move the executable file to your desired folder and launch.
 
 3. Select **Main PC Mode** upon execution. Then, navigate to `Settings > Main PC Settings`, click **[GET IP]** to identify your current IP, and click the **Save** button.
 
@@ -270,9 +300,9 @@ When you click **Refresh** on each PC, the status should be as follows:
 
 ### 📱 Device Connection Guide
 
-- [ ] **Web Test:** Ready to go without additional device setup.
-- [ ] **Android:** Connect a physical device via USB or launch an emulator from Android Studio. ([Where is the Emulator?](#android-emulator-location))
-- [ ] **iOS:** Currently supports Simulator testing only. (For physical device testing, please use [Maestro Cloud](https://maestro.dev/cloud)). ([How to run the Simulator?](#launching-the-simulator))
+- **Web Test:** Ready to go without additional device setup.
+- **Android:** Connect a physical device via USB or launch an emulator from Android Studio. ([Where is the Emulator?](#android-emulator-location))
+- **iOS:** Currently supports Simulator testing only. (For physical device testing, please use [Maestro Cloud](https://maestro.dev/cloud)). ([How to run the Simulator?](#launching-the-simulator))
 
 ---
 
@@ -348,22 +378,6 @@ Then, run the following command to reload the PF anchor. The changes will take e
 sudo pfctl -f /etc/pf.conf
 ```
 
-#### **Android Emulator Location**
-
-After launching Android Studio, go to the **Hamburger Menu (Top Left) > Tools > Device Manager**. Click the **Play (▶️) button** on your virtual device to start the emulator.
-
-#### **Launching the Simulator**
-
-Press `Cmd + Space` on your Mac to open Spotlight, type **"Simulator.app"**, and press Enter.
-
-#### **What if it stops working after changing locations?**
-
-Restart Docker using the following command:
-
-```bash
-docker restart maestro-ops-redis
-```
-
 ## 🛠️ Tech Stack
 
 | Category                 | Tools & Technologies                                         |
@@ -382,7 +396,7 @@ docker restart maestro-ops-redis
 - OS 환경에 따라 실제 기기 및 에뮬레이터/시뮬레이터를 자동으로 감지하고 연결하여 설정에 소요되는 리소스를 최소화 합니다.
 - 결과 로그를 구조화된 JSON 및 Styled HTML로 변환하여, 테스트 소요 시간과 스크린샷이 포함된 직관적인 검증 결과를 제공합니다.
 - **Single-Binary Distribution:** 사용자 환경의 **파이썬 설치 유무와 상관없이** 단일 실행 파일(`.app`, `.exe`)만으로 즉시 구동되는 배포 시스템을 구축했습니다.
-- GitHub Actions를 통해 빌드 및 릴리즈 과정을 자동화했습니다. **Self-hosted Runner**를 운용하여 빌드 속도를 최적화하고, macOS(Apple Sillicon, Intel Mac) 그리고 Windows 간의 교차 빌드 프로세스를 자동화했습니다.
+- GitHub Actions를 통해 빌드 및 릴리즈 과정을 자동화했습니다. **Self-hosted Runner**를 운용하여 빌드 속도를 최적화하고, macOS(Apple Silicon, Intel Mac) 그리고 Windows 간의 교차 빌드 프로세스를 자동화했습니다.
 
 ---
 
@@ -399,7 +413,7 @@ docker restart maestro-ops-redis
 전통적인 번들링 방식 대신, 파이썬 코드를 C 수준으로 변환하여 네이티브 바이너리를 생성하는 Nuitka를 사용함으로써 다음과 같은 엔지니어링 이점을 확보했습니다.
 
 - 실행 시 압축을 푸는 과정이 없어 초기 구동 속도가 매우 빠르며, 런타임 의존성 문제 없이 빌드됩니다.
-- 로직이 기계어 형태로 컴파일되어 **리버스 엔지니어링을 방지**하고, 내부 운영 로직에 대한 보안성을 강화됩니다.
+- 로직이 기계어 형태로 컴파일되어 **리버스 엔지니어링을 방지**하고, 내부 운영 로직에 대한 보안성이 강화됩니다.
 
 ---
 
