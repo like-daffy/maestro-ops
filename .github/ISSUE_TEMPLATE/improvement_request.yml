@@ -1,6 +1,9 @@
 name: "💡 Improvement Request (기능 개선 제안)"
 description: "Suggest an improvement or new feature. 기능 개선이나 새로운 기능을 제안해주세요."
 title: "[Feature] "
+labels: ["Improvement"]
+assignees:
+  - like-daffy
 
 body:
   - type: markdown
