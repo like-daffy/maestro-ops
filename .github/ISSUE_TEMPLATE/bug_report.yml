@@ -1,5 +1,8 @@
 name: "\U0001F41B Bug Report (\uBC84\uADF8 \uC81C\uBCF4)"
 description: "Report Bug or Suggest the feature. \uBC84\uADF8\uB97C \uC81C\uBCF4\uD558\uAC70\uB098 \uAC74\uC758\uC0AC\uD56D\uC744 \uB0A8\uACE8\uC8FC\uC138\uC694."
+labels: ["bug"]
+assignees:
+  - daffy
 
 body:
   - type: markdown
@@ -30,8 +33,12 @@ body:
     attributes:
       label: "OS"
       options:
-        - Windows OS
-        - MacOS
+        - "WinOS(Main) - WinOS(Listener)"
+        - "WinOS(Main) - MacOS(Listener)"
+        - "MacOS(Main) - MacOS(Listener)"
+        - "MacOS(Main) - WinOS(Listener)"
+        - "WinOS Only"
+        - "MacOS Only"
     validations:
       required: true
 

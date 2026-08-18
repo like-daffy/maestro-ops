@@ -27,19 +27,3 @@ body:
     validations:
       required: true
 
-  - type: textarea
-    id: usecase
-    attributes:
-      label: "Use Case (활용 사례)"
-      description: "How would this improvement be used? 왜 이 기능이 필요한지, 어떤 상황에서 유용하게 쓰일 수 있는지 구체적인 활용 사례를 알려주세요."
-      placeholder: "When I use [feature], I want to [action] so that I can [benefit]... (제가 [기능]을 사용할 때, [행동]을 할 수 있으면 [이점]을 얻을 수 있습니다...)"
-    validations:
-      required: true
-
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: "Alternatives Considered (고려한 대안)"
-      description: "Are there any alternative solutions you've considered? 고려해본 다른 대안점이나 임시 해결책이 있다면 알려주세요."
-    validations:
-      required: false
